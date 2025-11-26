@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Traducción LSC</title>
+  <script src="/static/voice.js" defer></script>
+  <script src="/static/video.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 font-sans text-gray-800">
+  <div class="max-w-6xl mx-auto p-6 space-y-8">
+    <h1 class="text-3xl font-bold text-center text-gray-900">
+      Sistema de Traducción LSC
+    </h1>
+    <p class="text-center text-gray-500 -mt-2">
+      Lengua de Señas Colombiana y Voz a Texto
+    </p>
+
+    <!-- Panel principal -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Cámara -->
+      <div class="bg-white shadow-md rounded-2xl p-4">
+        <h2 class="text-lg font-semibold text-gray-700 mb-3 flex items-center gap-2">
+          📹 Lengua de Señas (LSC)
+        </h2>
+        <div class="border rounded-lg overflow-hidden bg-gray-100 flex items-center justify-center h-64">
+          <video id="video" autoplay muted class="hidden w-full h-full object-cover"></video>
+          <div id="placeholder" class="text-gray-400 text-center">
+            <svg class="mx-auto mb-2" xmlns="http://www.w3.org/2000/svg" height="48" width="48">
+              <path
+                d="M24 29.9q3.05 0 5.075-2.025Q31.1 25.85 31.1 22.8q0-3.05-2.025-5.075Q27.05 15.7 24 15.7q-3.05 0-5.075 2.025Q16.9 19.75 16.9 22.8q0 3.05 2.025 5.075Q20.95 29.9 24 29.9Zm0 12.8q-4.55 0-8.525-2.125Q11.5 38.45 8.9 34.8q.2-2.65 2.35-4.25 2.15-1.6 5.15-1.6h16.8q3 0 5.15 1.6 2.15 1.6 2.35 4.25-2.6 3.65-6.575 5.875Q28.15 42.7 24 42.7Z" />
+            </svg>
+            Cámara de video en vivo
+          </div>
+        </div>
+        <button id="startBtn"
+          class="mt-4 w-full py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700">
+          Iniciar Reconocimiento
+        </button>
+      </div>
+
+      <!-- Traducción -->
+      <div class="bg-white shadow-md rounded-2xl p-4">
+        <h2 class="text-lg font-semibold text-gray-700 mb-3 flex items-center gap-2">
+          💬 Traducción en Tiempo Real
+        </h2>
+        <div id="translation" class="border rounded-lg bg-gray-50 p-4 h-64 overflow-y-auto text-gray-600"
+          style="white-space: pre-wrap; word-wrap: break-word; overflow-wrap: break-word;">
+          La traducción de las señas aparecerá aquí...
+        </div>
+
+        <button id="clearBtn" class="mt-2 text-sm text-red-500 hover:underline">
+          Limpiar texto
+        </button>
+        <p class="mt-2 text-xs text-gray-400">
+          El texto se actualiza automáticamente mientras se realizan las señas
+        </p>
+      </div>
+    </div>
+
+    <!-- Voz a texto -->
+    <div class="bg-white shadow-md rounded-2xl p-4 border-t-4 border-purple-400">
+      <h2 class="text-lg font-semibold text-gray-700 mb-3 flex items-center gap-2">
+        🎙️ Transcripción de Voz a Texto
+      </h2>
+      <div class="flex flex-col items-center">
+        <button id="micBtn" class="bg-purple-600 hover:bg-purple-700 text-white rounded-full p-4 shadow-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" height="32" width="32" fill="currentColor">
+            <path
+              d="M16 22q1.65 0 2.825-1.175Q20 19.65 20 18V8q0-1.65-1.175-2.825Q17.65 4 16 4q-1.65 0-2.825 1.175Q12 6.35 12 8v10q0 1.65 1.175 2.825Q14.35 22 16 22Zm-1 8v-3.05q-3.45-.35-5.725-2.85Q7 21.6 7 18h2q0 2.5 1.75 4.25T16 24q2.5 0 4.25-1.75T22 18h2q0 3.6-2.275 6.1Q19.45 26.6 16 26.95V30Z" />
+          </svg>
+        </button>
+        <p class="text-sm text-gray-500 mt-2">Presione el micrófono para hablar</p>
+      </div>
+      <div id="voiceText" class="border rounded-lg bg-gray-50 p-4 h-24 mt-3 text-gray-600">
+        El texto transcrito aparecerá aquí...
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-gray-400">
+      Sistema diseñado para facilitar la comunicación inclusiva
+    </p>
+  </div>
+</body>
+
+</html>

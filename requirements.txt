@@ -1,0 +1,10 @@
+ultralytics
+mediapipe
+opencv-python
+torchvision
+torch
+optuna
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
